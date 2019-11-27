@@ -3,7 +3,7 @@
 **Shell**
 
 ```bash
-wget https://raw.githubusercontent.com/de314/condensed-tutorials/master/infrastructure/conf/prometheus.yml
+wget https://raw.githubusercontent.com/de314/copy-pasta-tutorials/master/infrastructure/conf/prometheus.yml
 # vim prometheus.yml
 
 # named
