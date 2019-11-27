@@ -4,6 +4,8 @@ Welcome to the copy-pasta-tutorials wiki!
   - [[JMH|Java JMH]]
 - Spring
   - [[Prometheus|Spring Prometheus]]
+  - [[Eureka Service Registry|Spring Eureka Service Registry]]
+  - [[Gateway|Spring Gateway]]
 - React
   - [[Github Pages|React Github Pages]]
 - Infrastructure
