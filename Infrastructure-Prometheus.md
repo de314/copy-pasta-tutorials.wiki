@@ -1,33 +1,55 @@
 # Development
 
-provisioning/datasources
+**Shell**
 
 ```bash
-# provisioning/datasources
-wget https://raw.githubusercontent.com/de314/condensed-tutorials/master/infrastructure/conf/prom-datasource.yml
-
-
-# provisioning/dashboards
-wget https://raw.githubusercontent.com/de314/condensed-tutorials/master/infrastructure/conf/graphana-ac-load-dashboard.json
+wget https://raw.githubusercontent.com/de314/condensed-tutorials/master/infrastructure/conf/prometheus.yml
+# vim prometheus.yml
 
 # named
-docker run -d --name=grafana  \
-    -v $(pwd)/prom-datasource.yml:/etc/grafana/provisioning/datasources/prom-datasource.yml \
-    -v $(pwd)/graphana-ac-load-dashboard.json:/etc/grafana/provisioning/dashboards/graphana-ac-load-dashboard.json \
-    -p 3000:3000 grafana/grafana
+docker run -d --name=dev-prom -p 9090:9090 \
+    -v $(pwd)/prometheus.yml:/etc/prometheus/prometheus.yml \
+    prom/prometheus
 # ephemeral
-docker run --rm \
-    -v $(pwd)/prom-datasource.yml:/etc/grafana/provisioning/datasources/prom-datasource.yml \
-    -v $(pwd)/graphana-ac-load-dashboard.json:/etc/grafana/provisioning/dashboards/graphana-ac-load-dashboard.json \
-    -p 3000:3000 grafana/grafana
+docker run --rm -p 9090:9090 \
+    -v $(pwd)/prometheus.yml:/etc/prometheus/prometheus.yml \
+    prom/prometheus
+
+docker ps -a
 ```
 
-**Chrome**
-http://localhost:3000
-`admin:admin` => "SKIP" creating new password
-"Add Datasource" => "Prometheus" => `http://host.docker.internal:9090`
+**prometheus.yml**
+
+```yml
+# my global config
+global:
+  scrape_interval: 15s # Set the scrape interval to every 15 seconds. Default is every 1 minute.
+  evaluation_interval: 15s # Evaluate rules every 15 seconds. The default is every 1 minute.
+  # scrape_timeout is set to the global default (10s).
+
+# Load rules once and periodically evaluate them according to the global 'evaluation_interval'.
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+# A scrape configuration containing exactly one endpoint to scrape:
+# Here it's Prometheus itself.
+scrape_configs:
+  # The job name is added as a label `job=<job_name>` to any timeseries scraped from this config.
+  - job_name: 'prometheus'
+    # metrics_path defaults to '/metrics'
+    # scheme defaults to 'http'.
+    static_configs:
+      - targets: ['127.0.0.1:9090']
+  - job_name: 'spring-actuator'
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['host.docker.internal:8080']
+```
 
 # Resources
 
 - https://www.callicoder.com/spring-boot-actuator-metrics-monitoring-dashboard-prometheus-grafana/
-- https://grafana.com/docs/administration/provisioning/#datasources
+- https://prometheus.io/docs/prometheus/latest/installation/#using-docker
+- [Docker Host IP on Mac](https://stackoverflow.com/a/43541732)
