@@ -14,7 +14,7 @@ management:
 
 # Infrastructure
 
-- [Prometheus](https://github.com/de314/condensed-tutorials/blob/master/infrastructure/prometheus.md)
+- [[Prometheus|Infrastructure Prometheus]]
 
 # Resources
 - https://www.callicoder.com/spring-boot-actuator-metrics-monitoring-dashboard-prometheus-grafana/
