@@ -4,11 +4,11 @@ provisioning/datasources
 
 ```bash
 # provisioning/datasources
-wget https://raw.githubusercontent.com/de314/condensed-tutorials/master/infrastructure/conf/prom-datasource.yml
+wget https://raw.githubusercontent.com/de314/copy-pasta-tutorials/master/infrastructure/conf/prom-datasource.yml
 
 
 # provisioning/dashboards
-wget https://raw.githubusercontent.com/de314/condensed-tutorials/master/infrastructure/conf/graphana-ac-load-dashboard.json
+wget https://raw.githubusercontent.com/de314/copy-pasta-tutorials/master/infrastructure/conf/graphana-ac-load-dashboard.json
 
 # named
 docker run -d --name=grafana  \
