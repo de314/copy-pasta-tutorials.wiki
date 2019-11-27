@@ -1,11 +1,11 @@
 Welcome to the copy-pasta-tutorials wiki!
 
 - Java
-  - [[JMH|java-jmh]]
+  - [[JMH|Java JMH]]
 - Spring
-  - Prometheus
+  - [[Prometheus|Spring Prometheus]]
 - React
-  - Github Pages
+  - [[Github Pages|React Github Pages]]
 - Infrastructure
-  - Prometheus
-  - Graphana
+  - [[Prometheus|Infrastructure Prometheus]]
+  - [[Graphana|Infrastructure Graphana]]
