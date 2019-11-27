@@ -11,3 +11,5 @@ Welcome to the copy-pasta-tutorials wiki!
 - Infrastructure
   - [[Prometheus|Infrastructure Prometheus]]
   - [[Graphana|Infrastructure Graphana]]
+- CI/CD
+  - [[Google Cloud Build]]
