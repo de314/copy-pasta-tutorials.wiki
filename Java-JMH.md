@@ -1,5 +1,3 @@
-# JMH
-
 **MyBenchmark.java**
 ```java
 import org.openjdk.jmh.Main;
