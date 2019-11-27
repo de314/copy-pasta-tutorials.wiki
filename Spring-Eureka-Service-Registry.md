@@ -19,7 +19,8 @@ server.port: 8761
 
 ## Client
 
-- 
+- Eureka Discovery Client
+
 **build.gradle**
 ```groovy
 implementation 'org.springframework.cloud:spring-cloud-starter-netflix-eureka-client'
