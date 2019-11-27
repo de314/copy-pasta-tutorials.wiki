@@ -13,7 +13,7 @@ public class EurekaServerApplication {
 
 **application.yml**
 ```yaml
-server.port = 8761
+server.port: 8761
 ```
 
 ## Resources
