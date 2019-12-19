@@ -9,6 +9,7 @@ Welcome to the copy-pasta-tutorials wiki!
 - React
   - [[Github Pages|React Github Pages]]
 - Infrastructure
+  - [[Monitoring|Infrastructure Monitoring]]
   - [[Prometheus|Infrastructure Prometheus]]
   - [[Graphana|Infrastructure Graphana]]
 - CI/CD
